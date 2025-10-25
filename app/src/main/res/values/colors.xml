@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material Design 3 Color Scheme -->
+    <!-- Light Theme -->
+    <color name="md_theme_light_primary">#4285F4</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#C3E8FF</color>
+    <color name="md_theme_light_onPrimaryContainer">#001E2D</color>
+    <color name="md_theme_light_secondary">#FFB300</color>
+    <color name="md_theme_light_onSecondary">#000000</color>
+    <color name="md_theme_light_secondaryContainer">#FFE082</color>
+    <color name="md_theme_light_onSecondaryContainer">#3E2723</color>
+    <color name="md_theme_light_background">#F8F9FA</color>
+    <color name="md_theme_light_surface">#FFFFFF</color>
+    <color name="md_theme_light_onSurface">#1C1B1F</color>
+    <color name="md_theme_light_onSurfaceVariant">#49454F</color>
+    
+    <!-- Dark Theme -->
+    <color name="md_theme_dark_primary">#4285F4</color>
+    <color name="md_theme_dark_onPrimary">#000000</color>
+    <color name="md_theme_dark_primaryContainer">#004D6B</color>
+    <color name="md_theme_dark_onPrimaryContainer">#C3E8FF</color>
+    <color name="md_theme_dark_secondary">#FFD700</color>
+    <color name="md_theme_dark_onSecondary">#000000</color>
+    <color name="md_theme_dark_secondaryContainer">#B8860B</color>
+    <color name="md_theme_dark_onSecondaryContainer">#FFE082</color>
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_surface">#1E1E1E</color>
+    <color name="md_theme_dark_onSurface">#E6E1E5</color>
+    <color name="md_theme_dark_onSurfaceVariant">#CAC4D0</color>
+    
+    <!-- App Specific Colors -->
+    <color name="quicknotes_background_light">#F8F9FA</color>
+    <color name="quicknotes_background_dark">#121212</color>
+    <color name="quicknotes_surface_light">#FFFFFF</color>
+    <color name="quicknotes_surface_dark">#1E1E1E</color>
+    <color name="quicknotes_on_surface_light">#1C1B1F</color>
+    <color name="quicknotes_on_surface_dark">#E6E1E5</color>
+    <color name="quicknotes_on_surface_variant_light">#49454F</color>
+    <color name="quicknotes_on_surface_variant_dark">#CAC4D0</color>
+    <color name="quicknotes_rating">#FFD700</color>
+</resources>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Note Modal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00668B",
+                        "background-light": "#F8F9FA",
+                        "background-dark": "#1C1B1F",
+                        "surface-light": "#FDFBFF",
+                        "surface-dark": "#29292D",
+                        "on-surface-light": "#1C1B1F",
+                        "on-surface-dark": "#E5E1E6",
+                        "on-surface-variant-light": "#46464F",
+                        "on-surface-variant-dark": "#C6C5CF",
+                        "primary-container-light": "#C3E8FF",
+                        "primary-container-dark": "#004D6B",
+                        "on-primary-container-light": "#001E2D",
+                        "on-primary-container-dark": "#C3E8FF",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem", /* Increased for M3 feel */
+                        "xl": "1.75rem", /* Increased for M3 feel */
+                        "full": "9999px"
+                    },
+                    boxShadow: {
+                        'm3-elevation-2': '0 3px 8px 0 rgba(0, 0, 0, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display">
+<div class="relative flex h-[844px] w-full max-w-[390px] mx-auto flex-col bg-[#4A4A4A] dark group/design-root overflow-hidden">
+<!-- App background content (placeholder) -->
+<div class="absolute inset-0 bg-background-light dark:bg-background-dark p-4">
+<div class="h-20 w-full bg-slate-200 dark:bg-slate-800/50 rounded-lg mb-4 opacity-50"></div>
+<div class="h-40 w-full bg-slate-200 dark:bg-slate-800/50 rounded-lg opacity-50"></div>
+</div>
+<!-- Scrim -->
+<div class="absolute inset-0 bg-black/30"></div>
+<!-- Add Note Bottom Sheet -->
+<div class="absolute bottom-0 left-0 flex h-full w-full flex-col justify-end">
+<div class="flex flex-col items-stretch bg-surface-light dark:bg-surface-dark rounded-t-xl shadow-m3-elevation-2" style="height: 90%;">
+<!-- BottomSheetHandle -->
+<div class="flex h-5 w-full items-center justify-center pt-3">
+<div class="h-1 w-9 rounded-full bg-on-surface-variant-light/40 dark:bg-on-surface-variant-dark/40"></div>
+</div>
+<!-- HeadlineText -->
+<h3 class="text-on-surface-light dark:text-on-surface-dark tracking-light text-2xl font-normal leading-tight px-4 text-left pb-2 pt-5">Add Note</h3>
+<!-- TextField -->
+<div class="flex-grow flex flex-col px-4 py-3">
+<label class="flex flex-col min-w-40 flex-1">
+<p class="text-on-surface-variant-light dark:text-on-surface-variant-dark text-base font-medium leading-normal pb-2">Note</p>
+<textarea class="form-input flex w-full min-w-0 flex-1 resize-none overflow-y-auto rounded-lg text-on-surface-light dark:text-on-surface-dark focus:outline-0 focus:ring-2 focus:ring-primary border-none bg-surface-light dark:bg-surface-dark ring-1 ring-inset ring-on-surface-variant-light/50 dark:ring-on-surface-variant-dark/50 focus:border-none min-h-36 placeholder:text-on-surface-variant-light dark:placeholder:text-on-surface-variant-dark p-4 text-base font-normal leading-normal" placeholder="Start typing here..."></textarea>
+</label>
+</div>
+<!-- SingleButton -->
+<div class="flex px-4 py-4 justify-end">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90 active:opacity-80 disabled:bg-on-surface-light/20 dark:disabled:bg-on-surface-dark/20 disabled:text-on-surface-light/40 dark:disabled:text-on-surface-dark/40" disabled="">
+<span class="truncate">Save</span>
+</button>
+</div>
+<!-- iOSKeyboard -->
+<div class="w-full bg-center bg-no-repeat bg-cover rounded-none" data-alt="Dark mode iOS keyboard" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBYdWilACNjlsiGXMeb4ayYVcRlI9fc2l2i3uiUJfVusaIDRYwG5-_o79QTfLcqGDwMI7kWTZi-BKmATv1tV9yM0IoBhfpJMV-JmJ4O8j79OENmPZ6mfTa3kutidkoAubCe4jRe87i_QMrXHUfYfvSxkemGSgLsAmOLrirfLAyvd3ZvdT_cbh1T83OFEJZtZP3o4LuJp0bX_B5IqyaGnhPqXzmK8Yl6yP9BsMpST90slRZg5Nffg4GjdZJTy9u7CXHxF1cKnskkDPp-"); aspect-ratio: 390 / 291;'></div>
+</div>
+</div>
+<!-- Snackbar -->
+<div class="absolute bottom-[300px] left-0 right-0 flex justify-center px-4 pointer-events-none">
+<div class="flex items-center justify-between gap-4 rounded-lg bg-primary-container-dark dark:bg-primary-container-light min-h-[48px] px-4 py-2 w-full max-w-sm shadow-lg">
+<p class="text-on-primary-container-dark dark:text-on-primary-container-light text-sm font-medium">Copied!</p>
+</div>
+</div>
+</div>
+</body></html>
