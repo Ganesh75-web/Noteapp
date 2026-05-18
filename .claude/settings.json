@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew:*)",
+      "Bash(gradlew:*)",
+      "Bash(.\\\\gradlew.bat:*)",
+      "Bash(gradlew.bat:*)",
+      "Bash(git log:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git show:*)"
+    ],
+    "deny": []
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd 'C:/Users/vardh/Desktop/Projects/Note App' && ./gradlew testDebugUnitTest --quiet 2>&1 | tail -5",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo \"$TOOL_INPUT\" | grep -qiE 'keystore\\.properties|\\.jks|\\.keystore|keystores/' && echo 'BLOCK: Edits to signing/keystore files are not allowed' && exit 1 || exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
