@@ -1,199 +1,95 @@
-# QuickNotes Android App
+# QuickNotes
 
-A lightweight Android note-taking app that displays notes as cards with first few lines preview, star rating system (0-10), and one-tap copy functionality.
+A lightweight, offline-first Android note-taking app built with Kotlin, Jetpack Compose, and Material 3. Organize notes into hierarchical sections, rate them 1-5 stars, and back up your data as JSON.
 
-## 📱 Features
+## Features
 
-- **Card-based note display** - Shows first 3 lines of each note with ellipsis
-- **Star rating system** - Rate notes 0-10 with visual star display
-- **One-tap copy** - Copy entire note content to clipboard with visual feedback
-- **Sort by rating** - Toggle between chronological and rating-based sorting
-- **Add/Edit notes** - Bottom sheet modal for note input with rating selector
-- **Dark theme** - Material 3 dark theme matching design specifications
+- **Hierarchical sections** — organize notes in nested sections (folders within folders)
+- **Card-based note display** — shows a text preview with 1-5 star ratings
+- **One-tap copy** — copy note content to clipboard with visual feedback
+- **Sort by rating or date** — toggle between chronological and rating-based sorting
+- **Soft delete with undo** — delete notes with a chance to undo before permanent removal
+- **Backup & restore** — export/import all data as unencrypted JSON via Android's file picker
+- **Material 3 dark theme** — consistent design with dynamic color support
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-- **Platform**: Native Android
-- **Language**: Kotlin
-- **UI Framework**: Jetpack Compose
-- **Architecture**: MVVM (Model-View-ViewModel)
-- **Database**: Room (SQLite wrapper)
-- **Theme**: Material 3 Design System
+| Layer | Technology |
+|-------|-----------|
+| Language | Kotlin |
+| UI | Jetpack Compose + Material 3 |
+| Architecture | MVVM |
+| Database | Room (SQLite) |
+| Navigation | Navigation Compose |
+| Async | Kotlin Coroutines + Flow |
 
-## 📁 Project Structure
+## Requirements
 
-```
-app/
-├── src/main/java/com/example/quicknotes/
-│   ├── data/
-│   │   ├── Note.kt              # Data class with Room annotations
-│   │   ├── NoteDao.kt           # Database access object
-│   │   └── NoteDatabase.kt      # Room database instance
-│   ├── ui/
-│   │   ├── theme/
-│   │   │   ├── Color.kt         # Design system colors
-│   │   │   ├── Theme.kt         # Material 3 theme configuration
-│   │   │   └── Type.kt          # Typography definitions
-│   │   ├── components/
-│   │   │   ├── NoteCard.kt      # Individual note card component
-│   │   │   └── StarRating.kt    # Star rating display component
-│   │   ├── screens/
-│   │   │   ├── NoteListScreen.kt # Main screen with note grid
-│   │   │   └── AddNoteSheet.kt  # Bottom sheet for adding/editing
-│   │   └── NoteApp.kt           # Main app composable
-│   ├── viewmodel/
-│   │   └── NoteViewModel.kt     # Business logic & state management
-│   └── MainActivity.kt          # Single activity entry point
-└── src/main/res/
-    ├── values/                  # Light theme resources
-    ├── values-night/            # Dark theme resources
-    └── xml/                     # Backup rules
-```
-
-## 🏗️ Architecture
-
-### MVVM Pattern
-- **Model**: Room database with Note entity
-- **View**: Jetpack Compose UI components
-- **ViewModel**: NoteViewModel managing state and business logic
-
-### Database Schema
-```kotlin
-@Entity(tableName = "notes")
-data class Note(
-    @PrimaryKey(autoGenerate = true) val id: Long = 0,
-    val content: String,
-    val rating: Int = 0,  // 0-10 scale
-    val createdAt: Long = System.currentTimeMillis(),
-    val updatedAt: Long = System.currentTimeMillis()
-)
-```
-
-## 🎨 Design System
-
-### Colors
-- **Background**: #121212 (dark)
-- **Surface (Cards)**: #1E1E1E
-- **Primary**: #4285F4
-- **OnSurface**: #E6E1E5
-- **Rating Stars**: #FFD700 (gold)
-
-### Typography
-- System fonts matching Material 3 guidelines
-- Hierarchical text styles for consistency
-
-## 🚀 Build Instructions
-
-### Prerequisites
 - Android Studio Hedgehog (2023.1.1) or newer
 - Android SDK API 24+ (Android 7.0)
-- JDK 8 or higher
+- JDK 17
 
-### Steps
+## Build & Run
 
-1. **Clone or download** the project to your local machine
+1. Clone or download the project
+2. Open in Android Studio: **File → Open** → select project directory
+3. Wait for Gradle sync to complete
+4. Connect a device or start an emulator
+5. Click **Run** (Shift+F10)
 
-2. **Open in Android Studio**
-   - File → Open → Navigate to project directory
-   - Wait for Gradle sync to complete
+### Build a release APK
 
-3. **Build the app**
-   - Build → Make Project (Ctrl+F9 / Cmd+F9)
-   - Or use the build button in the toolbar
+```bash
+./gradlew assembleRelease
+```
 
-4. **Run on emulator or device**
-   - Connect Android device or start emulator
-   - Select the device from the dropdown
-   - Click the Run button (Shift+F10 / Ctrl+R)
+Output: `app/build/outputs/apk/release/app-release-unsigned.apk`
 
-5. **Generate APK**
-   - Build → Build Bundle(s) / APK(s) → Build APK(s)
-   - Find APK in `app/build/outputs/apk/debug/`
+### Run tests
 
-## 📊 Key Features Implementation
+```bash
+./gradlew test
+```
 
-### Rating System
-- 0-10 integer scale stored in database
-- Displayed as 5 stars (each star = 2 points)
-- Gold color (#FFD700) for filled stars
-- Interactive rating selector in add/edit sheet
+## Project Structure
 
-### Copy Functionality
-- Uses Android ClipboardManager
-- Visual feedback via Snackbar ("Copied!")
-- One-tap copy button on each note card
+```
+app/src/main/java/com/example/quicknotes/
+├── backup/          # JSON export/import logic
+├── data/            # Room entities, DAOs, database
+├── repository/      # Data repositories
+├── ui/
+│   ├── components/  # Reusable UI components
+│   ├── screens/     # Screen composables
+│   └── theme/       # Material 3 theme, colors, typography
+├── viewmodel/       # ViewModels
+└── MainActivity.kt  # Single-activity entry point
+```
 
-### Sorting
-- Toggle between chronological (newest first) and rating-based
-- Persistent sort preference during app session
-- Visual indicator in TopAppBar when sort is active
+## Database Schema
 
-### Text Preview
-- Maximum 3 lines with ellipsis overflow
-- Maintains original text formatting
-- Full text available when viewing/editing
+**Version**: 6 (Room)
 
-## 📱 Screenshots
+| Entity | Key Fields |
+|--------|-----------|
+| `Section` | id, title, parentSectionId (FK, self-referencing), createdAt, updatedAt |
+| `Note` | id, content, rating (1-5), sectionId (FK), isDeleted, createdAt, updatedAt |
 
-*(Screenshots would be added here after building the app)*
+Migration 5→6 adds the `isDeleted` column for soft delete. Versions 1-4 use destructive fallback.
 
-## 🔧 Dependencies
+## Backup Format
 
-### Core
-- `androidx.core:core-ktx:1.12.0`
-- `androidx.lifecycle:lifecycle-runtime-ktx:2.7.0`
+Backups are JSON files with schema version 1. See [BACKUP_RESTORE.md](BACKUP_RESTORE.md) for full format documentation, failure modes, and verification steps.
 
-### Compose
-- `androidx.compose:compose-bom:2024.02.00`
-- `androidx.compose.material3:material3`
-- `androidx.compose.material:material-icons-extended`
+**Privacy warning**: Backup files are unencrypted plaintext JSON. Treat them as sensitive data.
 
-### Database
-- `androidx.room:room-runtime:2.6.1`
-- `androidx.room:room-ktx:2.6.1`
-- `androidx.room:room-compiler:2.6.1`
+## Documentation
 
-### Architecture
-- `androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0`
-- `androidx.navigation:navigation-compose:2.7.6`
+- [BACKUP_RESTORE.md](BACKUP_RESTORE.md) — backup format, import/export behavior, failure modes
+- [datamodel.md](datamodel.md) — entity relationships and data flow diagrams
+- [RELEASE_READINESS_REPORT.md](RELEASE_READINESS_REPORT.md) — test results and release assessment
+- [BETA_RELEASE_CHECKLIST.md](BETA_RELEASE_CHECKLIST.md) — beta release status and known limitations
 
-## 🎯 Performance
+## License
 
-- **APK Size**: ~8-12 MB (minimal dependencies)
-- **Memory Usage**: Lightweight with efficient RecyclerView/Column
-- **Database**: Local SQLite with Room for optimal performance
-- **UI**: Jetpack Compose with intelligent recomposition
-
-## 🔮 Future Enhancements
-
-- Search functionality
-- Categories/tags
-- Swipe to delete
-- Export/import notes
-- Widget support
-- Cloud sync integration
-- Text formatting options
-
-## 📄 License
-
-This project is for demonstration purposes. Feel free to use and modify according to your needs.
-
-## 🐛 Troubleshooting
-
-### Common Issues
-
-1. **Build fails with Room errors**
-   - Clean and rebuild: Build → Clean Project → Build → Rebuild Project
-   - Check kapt annotation processing is enabled
-
-2. **Compose preview not showing**
-   - Make sure @Preview annotation is present
-   - Try rebuilding the project
-
-3. **Dark theme not applying**
-   - Check device's dark mode settings
-   - Verify colors.xml values are correct
-
-### Support
-
-For technical issues or questions, please refer to the Android documentation or create an issue in the project repository.
+MIT License. See [LICENSE](LICENSE).
