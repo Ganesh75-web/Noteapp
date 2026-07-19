@@ -4,6 +4,26 @@ plugins {
     id 'kotlin-kapt'
 }
 
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { stream ->
+        keystoreProperties.load(stream)
+    }
+}
+
+def requiredSigningProperties = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword']
+def missingSigningProperties = requiredSigningProperties.findAll { !keystoreProperties[it] }
+if (keystorePropertiesFile.exists() && !missingSigningProperties.isEmpty()) {
+    throw new GradleException("keystore.properties is missing required release signing value(s): ${missingSigningProperties.join(', ')}")
+}
+
+def hasReleaseSigning = keystorePropertiesFile.exists()
+def releaseKeystoreFile = hasReleaseSigning ? rootProject.file(keystoreProperties['storeFile']) : null
+if (hasReleaseSigning && !releaseKeystoreFile.exists()) {
+    throw new GradleException("Release keystore not found at ${releaseKeystoreFile}. Update storeFile in keystore.properties.")
+}
+
 android {
     namespace 'com.example.quicknotes'
     compileSdk 34
@@ -21,9 +41,24 @@ android {
         }
     }
 
+    signingConfigs {
+        release {
+            if (hasReleaseSigning) {
+                storeFile releaseKeystoreFile
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
     buildTypes {
         release {
-            minifyEnabled false
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -35,8 +70,18 @@ android {
         jvmTarget = '1.8'
         freeCompilerArgs += ['-Xsuppress-version-warnings']
     }
+    kapt {
+        arguments {
+            arg("room.schemaLocation", "$projectDir/schemas")
+        }
+    }
     buildFeatures {
         compose true
+    }
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
     }
     composeOptions {
         kotlinCompilerExtensionVersion '1.5.4'
@@ -80,6 +125,11 @@ dependencies {
     
     // Testing
     testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3'
+    testImplementation 'androidx.room:room-testing:2.6.1'
+    testImplementation 'androidx.test:core:1.5.0'
+    testImplementation 'androidx.test.ext:junit:1.1.5'
+    testImplementation 'org.robolectric:robolectric:4.11.1'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
     androidTestImplementation platform('androidx.compose:compose-bom:2024.02.00')
