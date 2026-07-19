@@ -2,6 +2,7 @@ package com.example.quicknotes.data
 
 import androidx.room.Entity
 import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
@@ -13,14 +14,16 @@ import androidx.room.PrimaryKey
             childColumns = ["sectionId"],
             onDelete = ForeignKey.CASCADE
         )
-    ]
+    ],
+    indices = [Index(value = ["sectionId"])]
 )
 data class Note(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val content: String,
-    val rating: Int = 1,  // 1-5 stars
-    val sectionId: Long,  // Foreign key to Section
+    val rating: Int = 1,
+    val sectionId: Long?,
+    val isDeleted: Boolean = false,
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )

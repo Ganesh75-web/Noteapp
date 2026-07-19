@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
-@Database(entities = [Section::class, Note::class], version = 2, exportSchema = false)
+@Database(entities = [Section::class, Note::class], version = 6, exportSchema = true)
 abstract class NoteDatabase : RoomDatabase() {
     abstract fun sectionDao(): SectionDao
     abstract fun noteDao(): NoteDao
@@ -14,6 +16,12 @@ abstract class NoteDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: NoteDatabase? = null
 
+        internal val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE notes ADD COLUMN isDeleted INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
         fun getDatabase(context: Context): NoteDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
@@ -21,7 +29,8 @@ abstract class NoteDatabase : RoomDatabase() {
                     NoteDatabase::class.java,
                     "note_database"
                 )
-                .fallbackToDestructiveMigration() // For development - will recreate DB
+                .addMigrations(MIGRATION_5_6)
+                .fallbackToDestructiveMigrationFrom(1, 2, 3, 4)
                 .build()
                 INSTANCE = instance
                 instance
