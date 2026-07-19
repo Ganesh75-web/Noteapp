@@ -32,7 +32,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.text.KeyboardOptions
 import com.example.quicknotes.data.Note
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,12 +52,7 @@ fun AddNoteSheet(
     
     var content by remember(note?.content) { mutableStateOf(note?.content ?: "") }
     var rating by remember(note?.rating) { mutableStateOf(note?.rating ?: 1) }
-    
-    // Debug logging
-    LaunchedEffect(Unit) {
-        android.util.Log.d("QuickNotes", "AddNoteSheet composable created")
-    }
-    
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -95,7 +93,11 @@ fun AddNoteSheet(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(120.dp),
-                maxLines = 8
+                maxLines = 8,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = ImeAction.Default
+                )
             )
             
             // Rating selector

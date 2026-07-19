@@ -25,7 +25,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.text.KeyboardOptions
 import com.example.quicknotes.data.Section
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -41,12 +44,7 @@ fun AddSectionSheet(
     )
     
     var title by remember(section?.title) { mutableStateOf(section?.title ?: "") }
-    
-    // Debug logging
-    LaunchedEffect(Unit) {
-        android.util.Log.d("QuickNotes", "AddSectionSheet composable created")
-    }
-    
+
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
@@ -85,7 +83,11 @@ fun AddSectionSheet(
                 label = { Text("Section Title") },
                 placeholder = { Text("Enter section name...") },
                 modifier = Modifier.fillMaxWidth(),
-                singleLine = true
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Words,
+                    imeAction = ImeAction.Done
+                )
             )
             
             Button(
