@@ -2,7 +2,7 @@
 
 **Version**: 1.0.0-beta.1
 **Date**: 2026-05-17
-**Status**: Signed APK ready; physical-device SAF backup/restore is the only remaining pre-beta blocker
+**Status**: Signed APK ready (1.0.0-beta.1); physical-device SAF backup/restore is the only remaining pre-beta blocker. Re-verified 2026-07-19: 54/54 unit tests green, all work committed and pushed to `origin/main`.
 
 ---
 
@@ -48,7 +48,17 @@
 ### On-Device Instrumented Test
 
 - [x] Test class `OnDeviceBackupRestoreTest` written with 4 tests covering: full backup/restore cycle, soft-deleted notes, empty database, database accessibility
-- [ ] **Physical-device run still required** - no Android device was attached on 2026-05-17, so the SAF backup/restore flow could not be completed locally.
+- [ ] **Physical-device run still required** - no Android device was attached on 2026-05-17, and the 2026-07-19 re-verification could not boot the emulator (only ~725 MB RAM free on the 7 GB host, under active use; the Pixel_7_Pro emulator needs ~1.5–2 GB). The 4 `OnDeviceBackupRestoreTest` instrumented tests remain ready to run when RAM permits. The SAF file-picker flow must still be executed on a device.
+
+### 2026-07-19 Re-Verification
+
+- [x] 54/54 unit tests green (`testDebugUnitTest`): NoteDao 10, SectionDao 10, Migration 4, UserFlowIntegration 13, BackupRestore 17
+- [x] Debug build assembles (`assembleDebug`)
+- [x] `FOREGROUND_SERVICE` permission removed (Known Limitations #6 resolved)
+- [x] `versionName` set to `1.0.0-beta.1`
+- [x] Signed release APK rebuilt at 1.0.0-beta.1 (`clean assembleRelease`) and verified with `apksigner`
+- [x] All finished work committed (data / UI / tests / build+CI / docs / cleanups) and pushed to `origin/main` (github.com/Ganesh75-web/Noteapp)
+- [ ] Emulator SAF round-trip NOT executed today due to the RAM constraint above; physical-device SAF check (below) remains the one manual step for the first tester
 
 ### Documentation
 
@@ -61,7 +71,7 @@
 
 ### Version & Metadata
 
-- [x] Version code: 1, version name: 1.0
+- [x] Version code: 1, version name: 1.0.0-beta.1
 - [x] Application ID: `com.example.quicknotes`
 - [x] Min SDK 24, target SDK 34
 - [x] Backup rules configured in AndroidManifest
